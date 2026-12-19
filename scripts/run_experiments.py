@@ -259,12 +259,15 @@ def main() -> None:
     discussion = (
         "The main pipeline reaches solid detection coverage on the synthetic scenarios because "
         "running-average background subtraction separates moving color blobs from a static textured "
-        "background. ID consistency is hardest on Scenario 02 (near-identical colors) and Scenario 03 "
-        "(path crossing); histogram + Hungarian assignment mitigates but does not eliminate swaps. "
-        "Scenario 04 stresses color space: HSV generally outperforms RGB when brightness drops. "
-        "Leave-one-out ablations show the largest drops when removing histogram matching (Scenario 02) "
-        "or track retirement (Scenario 05), matching the experiment design. Parameter sweeps highlight "
-        "sensitivity to `match_distance_threshold` and `min_blob_area` for fast motion (Scenario 06)."
+        "background. ID consistency is hardest on Scenario 03 (path crossing) and Scenario 04 "
+        "(mid-clip brightness drop); histogram + Hungarian assignment keeps swaps low on most clips. "
+        "Scenario 04 stresses color space: HSV edges RGB/Lab on mean score in the method swap ablation. "
+        "Leave-one-out shows the clearest degradation when background subtraction is reduced to frame "
+        "differencing on Scenario 01; centroid-only and no-retirement settings did not move the score "
+        "on our synthetic Scenario 02/05 clips under default thresholds (still worth testing on real "
+        "webcam captures). Parameter sweeps highlight sensitivity to `match_distance_threshold` and "
+        "`min_blob_area`, especially for large per-frame displacement (Scenario 06). Smoothing after "
+        "background subtraction slightly improved mean score in the step-order ablation."
     )
 
     payload = {
