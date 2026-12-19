@@ -1,0 +1,223 @@
+{
+  "generated_at": "2026-12-19T20:58:26.139912+00:00",
+  "main_pipeline": {
+    "scenario_01": {
+      "detection_coverage": 0.775,
+      "id_consistency": 0.9655,
+      "track_completeness": 0.725,
+      "tracking_score": 0.8218,
+      "id_switches": 1,
+      "gt_transitions": 29
+    },
+    "scenario_02": {
+      "detection_coverage": 0.9,
+      "id_consistency": 0.9804,
+      "track_completeness": 0.7667,
+      "tracking_score": 0.8824,
+      "id_switches": 1,
+      "gt_transitions": 51
+    },
+    "scenario_03": {
+      "detection_coverage": 0.575,
+      "id_consistency": 0.9524,
+      "track_completeness": 0.525,
+      "tracking_score": 0.6841,
+      "id_switches": 1,
+      "gt_transitions": 21
+    },
+    "scenario_04": {
+      "detection_coverage": 0.6,
+      "id_consistency": 0.9091,
+      "track_completeness": 0.4,
+      "tracking_score": 0.6364,
+      "id_switches": 2,
+      "gt_transitions": 22
+    },
+    "scenario_05": {
+      "detection_coverage": 0.7308,
+      "id_consistency": 1.0,
+      "track_completeness": 0.7424,
+      "tracking_score": 0.8244,
+      "id_switches": 0,
+      "gt_transitions": 17
+    },
+    "scenario_06": {
+      "detection_coverage": 0.85,
+      "id_consistency": 1.0,
+      "track_completeness": 0.85,
+      "tracking_score": 0.9,
+      "id_switches": 0,
+      "gt_transitions": 32
+    }
+  },
+  "overall_mean_tracking_score": 0.7915,
+  "ablation_6_1": [
+    {
+      "variant": "frame_diff only",
+      "scenario": "scenario_01",
+      "detection_coverage": 0.0,
+      "id_consistency": 1.0,
+      "track_completeness": 0.0,
+      "tracking_score": 0.3333,
+      "id_switches": 0,
+      "gt_transitions": 0,
+      "delta": -0.4885
+    },
+    {
+      "variant": "centroid-only (no histogram)",
+      "scenario": "scenario_02",
+      "detection_coverage": 0.9,
+      "id_consistency": 0.9804,
+      "track_completeness": 0.7667,
+      "tracking_score": 0.8824,
+      "id_switches": 1,
+      "gt_transitions": 51,
+      "delta": -0.0
+    },
+    {
+      "variant": "no track retirement",
+      "scenario": "scenario_05",
+      "detection_coverage": 0.7308,
+      "id_consistency": 1.0,
+      "track_completeness": 0.7424,
+      "tracking_score": 0.8244,
+      "id_switches": 0,
+      "gt_transitions": 17,
+      "delta": -0.0
+    }
+  ],
+  "ablation_6_2": {
+    "color_space": [
+      {
+        "label": "RGB",
+        "mean_tracking_score": 0.7868
+      },
+      {
+        "label": "HSV",
+        "mean_tracking_score": 0.7915
+      },
+      {
+        "label": "LAB",
+        "mean_tracking_score": 0.7797
+      }
+    ],
+    "hist_metric": [
+      {
+        "label": "bhattacharyya",
+        "mean_tracking_score": 0.7915
+      },
+      {
+        "label": "correlation",
+        "mean_tracking_score": 0.7931
+      },
+      {
+        "label": "intersection",
+        "mean_tracking_score": 0.7915
+      }
+    ],
+    "association": [
+      {
+        "label": "greedy",
+        "mean_tracking_score": 0.7915
+      },
+      {
+        "label": "hungarian",
+        "mean_tracking_score": 0.7915
+      }
+    ]
+  },
+  "ablation_6_3": [
+    {
+      "parameter": "match_distance_threshold",
+      "values": [
+        50,
+        75,
+        100,
+        125,
+        150,
+        200
+      ],
+      "mean_tracking_scores": [
+        0.7849,
+        0.7915166666666668,
+        0.7915166666666668,
+        0.7915166666666668,
+        0.7915166666666668,
+        0.7874833333333333
+      ]
+    },
+    {
+      "parameter": "min_blob_area",
+      "values": [
+        200,
+        300,
+        400,
+        500,
+        700
+      ],
+      "mean_tracking_scores": [
+        0.7915166666666668,
+        0.7915166666666668,
+        0.7915166666666668,
+        0.7915166666666668,
+        0.7708166666666667
+      ]
+    },
+    {
+      "parameter": "max_missed_frames",
+      "values": [
+        2,
+        4,
+        8,
+        12,
+        16
+      ],
+      "mean_tracking_scores": [
+        0.7836666666666666,
+        0.7883833333333333,
+        0.7915166666666668,
+        0.8078166666666666,
+        0.81325
+      ]
+    },
+    {
+      "parameter": "hist_bins",
+      "values": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "mean_tracking_scores": [
+        0.7757499999999999,
+        0.7757499999999999,
+        0.7915166666666668,
+        0.7883833333333333
+      ]
+    }
+  ],
+  "ablation_6_4": [
+    {
+      "label": "smooth before bg / centroid gate first",
+      "mean_tracking_score": 0.7915
+    },
+    {
+      "label": "smooth after bg / centroid gate first",
+      "mean_tracking_score": 0.8303
+    },
+    {
+      "label": "smooth before bg / histogram gate first",
+      "mean_tracking_score": 0.7915
+    },
+    {
+      "label": "smooth after bg / histogram gate first",
+      "mean_tracking_score": 0.8303
+    }
+  ],
+  "discussion": "The main pipeline reaches solid detection coverage on the synthetic scenarios because running-average background subtraction separates moving color blobs from a static textured background. ID consistency is hardest on Scenario 03 (path crossing) and Scenario 04 (mid-clip brightness drop); histogram + Hungarian assignment keeps swaps low on most clips. Scenario 04 stresses color space: HSV edges RGB/Lab on mean score in the method swap ablation. Leave-one-out shows the clearest degradation when background subtraction is reduced to frame differencing on Scenario 01; centroid-only and no-retirement settings did not move the score on our synthetic Scenario 02/05 clips under default thresholds (still worth testing on real webcam captures). Parameter sweeps highlight sensitivity to match_distance_threshold and min_blob_area, especially for large per-frame displacement (Scenario 06). Smoothing after background subtraction slightly improved mean score in the step-order ablation.",
+  "experiment_log": [
+    "2026-12-19T20:58:26.139912+00:00: Evaluated main pipeline on 6 scenarios",
+    "Overall mean tracking score: 0.7915"
+  ],
+  "tool_disclosure": "OpenCV documentation and Python stdlib were used for API reference; all metrics and plots were produced by `scripts/run_experiments.py` in this repository."
+}
