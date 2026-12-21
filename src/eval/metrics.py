@@ -3,7 +3,9 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Callable, Dict, List, Optional, Tuple
+
+FrameCallback = Optional[Callable[[int, int, "np.ndarray"], None]]
 
 import numpy as np
 
@@ -72,12 +74,18 @@ def match_boxes(
     return matches
 
 
-def run_pipeline_on_video(video_path: Path, config: TrackerConfig) -> Tuple[List[int], Dict[int, List[Tuple[int, int, BBox]]]]:
-    """Returns frame count and per annotated frame: list of (gt_id, pred_id, pred_bbox) — filled during eval."""
+def run_pipeline_on_video(
+    video_path: Path,
+    config: TrackerConfig,
+    on_frame: FrameCallback = None,
+    preview_stride: int = 2,
+) -> Tuple[int, Dict[int, List[Tuple[int, int, BBox]]]]:
+    """Returns frame count and per-frame predictions; optional callback for live preview."""
     import cv2
 
     pipe = TrackerPipeline(config)
     cap = cv2.VideoCapture(str(video_path))
+    total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT)) or 0
     frame_idx = 0
     predictions: Dict[int, List[Tuple[int, BBox]]] = {}
 
@@ -88,6 +96,9 @@ def run_pipeline_on_video(video_path: Path, config: TrackerConfig) -> Tuple[List
         result = pipe.process_frame(frame)
         preds = [(t.track_id, t.bbox) for t in result.tracks]
         predictions[frame_idx] = preds
+        if on_frame and frame_idx % max(1, preview_stride) == 0:
+            rgb = cv2.cvtColor(result.annotated_frame, cv2.COLOR_BGR2RGB)
+            on_frame(frame_idx, total_frames or frame_idx + 1, rgb)
         frame_idx += 1
     cap.release()
     return frame_idx, predictions
@@ -98,10 +109,11 @@ def evaluate_scenario(
     annotation_path: Path,
     config: Optional[TrackerConfig] = None,
     iou_thresh: float = 0.3,
+    on_frame: FrameCallback = None,
 ) -> ScenarioMetrics:
     cfg = config or TrackerConfig()
     gt = load_ground_truth(annotation_path)
-    _, predictions = run_pipeline_on_video(video_path, cfg)
+    _, predictions = run_pipeline_on_video(video_path, cfg, on_frame=on_frame)
 
     frame_keys = sorted(int(k) for k in gt["frames"].keys())
 

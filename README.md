@@ -45,9 +45,8 @@ Outputs:
 streamlit run app.py
 ```
 
-- Choose any scenario clip or **Live Webcam (0)**
-- Sidebar: target FPS (default **10**), background method, color space, association, step order, thresholds
-- Main view: annotated boxes + IDs, six live readouts, optional pipeline step inspector
+- **Live tracker** tab: scenario clip or **Live Webcam (0)**, sidebar tuning, optional pipeline step viewer
+- **Experiments & report** tab (or sidebar **Run experiments**): full evaluation on all 6 clips, ablations, charts, comparison summary, download `report.md`
 
 ## Run evaluation & ablations
 

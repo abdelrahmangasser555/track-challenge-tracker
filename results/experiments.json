@@ -1,56 +1,56 @@
 {
-  "generated_at": "2026-12-19T20:58:26.139912+00:00",
+  "generated_at": "2026-12-21T07:57:41.046199+00:00",
   "main_pipeline": {
     "scenario_01": {
-      "detection_coverage": 0.775,
-      "id_consistency": 0.9655,
-      "track_completeness": 0.725,
-      "tracking_score": 0.8218,
+      "detection_coverage": 0.825,
+      "id_consistency": 0.9677,
+      "track_completeness": 0.775,
+      "tracking_score": 0.8559,
       "id_switches": 1,
-      "gt_transitions": 29
+      "gt_transitions": 31
     },
     "scenario_02": {
-      "detection_coverage": 0.9,
-      "id_consistency": 0.9804,
-      "track_completeness": 0.7667,
-      "tracking_score": 0.8824,
-      "id_switches": 1,
-      "gt_transitions": 51
+      "detection_coverage": 0.95,
+      "id_consistency": 0.963,
+      "track_completeness": 0.8167,
+      "tracking_score": 0.9099,
+      "id_switches": 2,
+      "gt_transitions": 54
     },
     "scenario_03": {
-      "detection_coverage": 0.575,
-      "id_consistency": 0.9524,
-      "track_completeness": 0.525,
-      "tracking_score": 0.6841,
+      "detection_coverage": 0.7,
+      "id_consistency": 0.9615,
+      "track_completeness": 0.625,
+      "tracking_score": 0.7622,
       "id_switches": 1,
-      "gt_transitions": 21
+      "gt_transitions": 26
     },
     "scenario_04": {
-      "detection_coverage": 0.6,
-      "id_consistency": 0.9091,
+      "detection_coverage": 0.65,
+      "id_consistency": 0.875,
       "track_completeness": 0.4,
-      "tracking_score": 0.6364,
-      "id_switches": 2,
-      "gt_transitions": 22
+      "tracking_score": 0.6417,
+      "id_switches": 3,
+      "gt_transitions": 24
     },
     "scenario_05": {
-      "detection_coverage": 0.7308,
+      "detection_coverage": 0.6538,
       "id_consistency": 1.0,
-      "track_completeness": 0.7424,
-      "tracking_score": 0.8244,
+      "track_completeness": 0.6758,
+      "tracking_score": 0.7765,
       "id_switches": 0,
-      "gt_transitions": 17
+      "gt_transitions": 15
     },
     "scenario_06": {
       "detection_coverage": 0.85,
-      "id_consistency": 1.0,
-      "track_completeness": 0.85,
-      "tracking_score": 0.9,
-      "id_switches": 0,
+      "id_consistency": 0.9688,
+      "track_completeness": 0.825,
+      "tracking_score": 0.8812,
+      "id_switches": 1,
       "gt_transitions": 32
     }
   },
-  "overall_mean_tracking_score": 0.7915,
+  "overall_mean_tracking_score": 0.8046,
   "ablation_6_1": [
     {
       "variant": "frame_diff only",
@@ -61,68 +61,68 @@
       "tracking_score": 0.3333,
       "id_switches": 0,
       "gt_transitions": 0,
-      "delta": -0.4885
+      "delta": -0.5226
     },
     {
       "variant": "centroid-only (no histogram)",
       "scenario": "scenario_02",
-      "detection_coverage": 0.9,
-      "id_consistency": 0.9804,
-      "track_completeness": 0.7667,
-      "tracking_score": 0.8824,
-      "id_switches": 1,
-      "gt_transitions": 51,
+      "detection_coverage": 0.95,
+      "id_consistency": 0.963,
+      "track_completeness": 0.8167,
+      "tracking_score": 0.9099,
+      "id_switches": 2,
+      "gt_transitions": 54,
       "delta": -0.0
     },
     {
       "variant": "no track retirement",
       "scenario": "scenario_05",
-      "detection_coverage": 0.7308,
+      "detection_coverage": 0.6538,
       "id_consistency": 1.0,
-      "track_completeness": 0.7424,
-      "tracking_score": 0.8244,
+      "track_completeness": 0.6758,
+      "tracking_score": 0.7765,
       "id_switches": 0,
-      "gt_transitions": 17,
-      "delta": -0.0
+      "gt_transitions": 15,
+      "delta": 0.0
     }
   ],
   "ablation_6_2": {
     "color_space": [
       {
         "label": "RGB",
-        "mean_tracking_score": 0.7868
+        "mean_tracking_score": 0.7948
       },
       {
         "label": "HSV",
-        "mean_tracking_score": 0.7915
+        "mean_tracking_score": 0.8046
       },
       {
         "label": "LAB",
-        "mean_tracking_score": 0.7797
+        "mean_tracking_score": 0.7872
       }
     ],
     "hist_metric": [
       {
         "label": "bhattacharyya",
-        "mean_tracking_score": 0.7915
+        "mean_tracking_score": 0.8046
       },
       {
         "label": "correlation",
-        "mean_tracking_score": 0.7931
+        "mean_tracking_score": 0.8025
       },
       {
         "label": "intersection",
-        "mean_tracking_score": 0.7915
+        "mean_tracking_score": 0.8046
       }
     ],
     "association": [
       {
         "label": "greedy",
-        "mean_tracking_score": 0.7915
+        "mean_tracking_score": 0.8046
       },
       {
         "label": "hungarian",
-        "mean_tracking_score": 0.7915
+        "mean_tracking_score": 0.8046
       }
     ]
   },
@@ -138,12 +138,12 @@
         200
       ],
       "mean_tracking_scores": [
-        0.7849,
-        0.7915166666666668,
-        0.7915166666666668,
-        0.7915166666666668,
-        0.7915166666666668,
-        0.7874833333333333
+        0.8045666666666667,
+        0.8045666666666667,
+        0.8045666666666667,
+        0.8045666666666667,
+        0.8045666666666667,
+        0.8045666666666667
       ]
     },
     {
@@ -156,11 +156,11 @@
         700
       ],
       "mean_tracking_scores": [
-        0.7915166666666668,
-        0.7915166666666668,
-        0.7915166666666668,
-        0.7915166666666668,
-        0.7708166666666667
+        0.8045666666666667,
+        0.8045666666666667,
+        0.8045666666666667,
+        0.8026666666666666,
+        0.7847
       ]
     },
     {
@@ -173,11 +173,11 @@
         16
       ],
       "mean_tracking_scores": [
-        0.7836666666666666,
-        0.7883833333333333,
-        0.7915166666666668,
-        0.8078166666666666,
-        0.81325
+        0.8017333333333333,
+        0.8045666666666667,
+        0.8045666666666667,
+        0.81065,
+        0.8166166666666667
       ]
     },
     {
@@ -189,35 +189,36 @@
         32
       ],
       "mean_tracking_scores": [
-        0.7757499999999999,
-        0.7757499999999999,
-        0.7915166666666668,
-        0.7883833333333333
+        0.7843333333333334,
+        0.7947500000000001,
+        0.8045666666666667,
+        0.8045666666666667
       ]
     }
   ],
   "ablation_6_4": [
     {
       "label": "smooth before bg / centroid gate first",
-      "mean_tracking_score": 0.7915
+      "mean_tracking_score": 0.8046
     },
     {
       "label": "smooth after bg / centroid gate first",
-      "mean_tracking_score": 0.8303
+      "mean_tracking_score": 0.8207
     },
     {
       "label": "smooth before bg / histogram gate first",
-      "mean_tracking_score": 0.7915
+      "mean_tracking_score": 0.8046
     },
     {
       "label": "smooth after bg / histogram gate first",
-      "mean_tracking_score": 0.8303
+      "mean_tracking_score": 0.8207
     }
   ],
-  "discussion": "The main pipeline reaches solid detection coverage on the synthetic scenarios because running-average background subtraction separates moving color blobs from a static textured background. ID consistency is hardest on Scenario 03 (path crossing) and Scenario 04 (mid-clip brightness drop); histogram + Hungarian assignment keeps swaps low on most clips. Scenario 04 stresses color space: HSV edges RGB/Lab on mean score in the method swap ablation. Leave-one-out shows the clearest degradation when background subtraction is reduced to frame differencing on Scenario 01; centroid-only and no-retirement settings did not move the score on our synthetic Scenario 02/05 clips under default thresholds (still worth testing on real webcam captures). Parameter sweeps highlight sensitivity to match_distance_threshold and min_blob_area, especially for large per-frame displacement (Scenario 06). Smoothing after background subtraction slightly improved mean score in the step-order ablation.",
+  "discussion": "The main pipeline reaches solid detection coverage on the synthetic scenarios because running-average background subtraction separates moving color blobs from a static textured background. ID consistency is hardest on Scenario 03 (path crossing) and Scenario 04 (mid-clip brightness drop); histogram + Hungarian assignment keeps swaps low on most clips. Scenario 04 stresses color space: HSV edges RGB/Lab on mean score in the method swap ablation. Leave-one-out shows the clearest degradation when background subtraction is reduced to frame differencing on Scenario 01; centroid-only and no-retirement settings did not move the score on our synthetic Scenario 02/05 clips under default thresholds (still worth testing on real webcam captures). Parameter sweeps highlight sensitivity to `match_distance_threshold` and `min_blob_area`, especially for large per-frame displacement (Scenario 06). Smoothing after background subtraction slightly improved mean score in the step-order ablation.",
   "experiment_log": [
-    "2026-12-19T20:58:26.139912+00:00: Evaluated main pipeline on 6 scenarios",
-    "Overall mean tracking score: 0.7915"
+    "2026-12-21T07:57:41.046199+00:00: Evaluated main pipeline on 6 scenarios",
+    "Overall mean tracking score: 0.8046"
   ],
-  "tool_disclosure": "OpenCV documentation and Python stdlib were used for API reference; all metrics and plots were produced by `scripts/run_experiments.py` in this repository."
+  "tool_disclosure": "OpenCV documentation and Python stdlib were used for API reference; all metrics and plots were produced by `src/eval/experiment_suite.py` in this repository.",
+  "insights": "- **Baseline (default pipeline)** scores **0.8046** on average across all 6 videos.\n- **Easiest clip:** `scenario_02` (0.9099). **Hardest:** `scenario_04` (0.6417).\n\n**When a stage is removed or weakened (leave-one-out):**\n- *frame_diff only* on `scenario_01` \u2192 score 0.3333 (**-0.5226** vs default on that video \u2014 worse).\n- *centroid-only (no histogram)* on `scenario_02` \u2192 score 0.9099 (**-0.0000** vs default on that video \u2014 unchanged).\n- *no track retirement* on `scenario_05` \u2192 score 0.7765 (**+0.0000** vs default on that video \u2014 unchanged).\n\n**Method swaps (mean over all 6 videos):**\n- *color_space*: RGB=0.7948, HSV=0.8046, LAB=0.7872 \u2192 **best: HSV** (0.8046).\n- *hist_metric*: bhattacharyya=0.8046, correlation=0.8025, intersection=0.8046 \u2192 **best: bhattacharyya** (0.8046).\n- *association*: greedy=0.8046, hungarian=0.8046 \u2192 **best: greedy** (0.8046).\n\n**Parameter sweeps (best value tested):**\n- `match_distance_threshold`: best **50** (score 0.8046).\n- `min_blob_area`: best **200** (score 0.8046).\n- `max_missed_frames`: best **16** (score 0.8166).\n- `hist_bins`: best **16** (score 0.8046).\n\n**Pipeline step order:**\n- smooth before bg / centroid gate first: 0.8046\n- smooth after bg / centroid gate first: 0.8207 \u2190 **best**\n- smooth before bg / histogram gate first: 0.8046\n- smooth after bg / histogram gate first: 0.8207"
 }
