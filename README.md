@@ -2,7 +2,21 @@
 
 Multi-object tracking on live webcam and recorded scenario clips using **pure classical computer vision** (OpenCV, NumPy, SciPy) — no pretrained detectors, no neural networks, no deep learning.
 
-## Clone & setup
+## Quick start (dashboard in one command)
+
+Requires **Python 3.10+** on the machine ([python.org/downloads](https://www.python.org/downloads/)).
+
+| OS | Command |
+|----|---------|
+| **Windows** | Double-click `run.bat` or `.\run.ps1` |
+| **macOS / Linux** | `chmod +x run.sh && ./run.sh` |
+| **Any** | `python run_dashboard.py` |
+
+This creates `.venv`, installs `requirements.txt`, generates scenario clips if missing, then opens the Streamlit dashboard at **http://localhost:8501**.
+
+Optional: set `TRACKER_STREAMLIT_PORT` to use another port.
+
+## Manual setup
 
 ```bash
 git clone https://github.com/abdelrahmangasser555/track-challenge-tracker.git
